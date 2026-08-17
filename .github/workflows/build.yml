@@ -1,0 +1,27 @@
+name: C++ Build
+
+on:
+  push:
+    branches:
+      - main
+      - feature/**
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Install compiler
+        run: sudo apt-get update && sudo apt-get install -y g++
+
+      - name: Build application
+        run: g++ src/main.cpp -o FileCompressor
+
+      - name: Run application
+        run: ./FileCompressor
